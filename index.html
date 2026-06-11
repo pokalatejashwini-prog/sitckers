@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StickerLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header id="app-header" class="hidden">
+        <div class="header-left">
+            <div class="logo" id="logo">
+                <span class="logo-icon">🎨</span>
+                <h1 class="logo-text">StickerLab</h1>
+            </div>
+        </div>
+        <nav class="header-nav" id="main-nav">
+            <button class="nav-tab active" data-view="editor" id="nav-editor">
+                <span>Editor</span>
+            </button>
+            <button class="nav-tab" data-view="gallery" id="nav-gallery">
+                <span>Gallery</span>
+                <span class="gallery-count" id="gallery-count">0</span>
+            </button>
+        </nav>
+        <div class="header-right">
+            <span class="tagline">Create Magic ✨</span>
+        </div>
+    </header>
+
+    <!-- ========== LOGIN / PLAY VIEW ========== -->
+    <main id="login-view" class="view active">
+        <div class="login-container glass-panel">
+            <div class="login-logo">🎨 StickerLab</div>
+            <p class="login-desc">Sign in to your cute sticker studio!</p>
+            <form id="login-form">
+                <input type="text" class="text-field login-input" placeholder="Username" required>
+                <input type="password" class="text-field login-input" placeholder="Password" required>
+                <button type="submit" class="action-btn primary play-btn" id="btn-login">
+                    <span>Login & Play</span>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- ========== EDITOR VIEW ========== -->
+    <main id="editor-view" class="view">
+        <div class="editor-layout">
+
+            <!-- Left Toolbar -->
+            <aside class="toolbar glass-panel" id="toolbar">
+                <div class="toolbar-section">
+                    <h3 class="toolbar-title">Tools</h3>
+                    <div class="tool-grid">
+                        <button class="tool-btn active" data-tool="pen" id="tool-pen" title="Pen (B)">
+                            <span>Pen</span>
+                        </button>
+                        <button class="tool-btn" data-tool="eraser" id="tool-eraser" title="Eraser (E)">
+                            <span>Eraser</span>
+                        </button>
+                        <button class="tool-btn" data-tool="rect" id="tool-rect" title="Rectangle (R)">
+                            <span>Rect</span>
+                        </button>
+                        <button class="tool-btn" data-tool="circle" id="tool-circle" title="Circle (C)">
+                            <span>Circle</span>
+                        </button>
+                        <button class="tool-btn" data-tool="star" id="tool-star" title="Star (S)">
+                            <span>Star</span>
+                        </button>
+                        <button class="tool-btn" data-tool="heart" id="tool-heart" title="Heart (H)">
+                            <span>Heart</span>
+                        </button>
+                        <button class="tool-btn" data-tool="text" id="tool-text" title="Text (T)">
+                            <span>Text</span>
+                        </button>
+                        <button class="tool-btn" data-tool="emoji" id="tool-emoji" title="Emoji (M)">
+                            <span>Emoji</span>
+                        </button>
+                        <button class="tool-btn" data-tool="sticker" id="tool-sticker" title="Clipart (K)">
+                            <span>Clipart</span>
+                        </button>
+                        <button class="tool-btn" data-tool="image" id="tool-image" title="Image (I)">
+                            <span>Image</span>
+                        </button>
+                        <button class="tool-btn" data-tool="fill" id="tool-fill" title="Fill (F)">
+                            <span>Fill</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Canvas Area -->
+            <section class="canvas-area" id="canvas-area">
+                <div class="canvas-wrapper" id="canvas-wrapper">
+                    <canvas id="sticker-canvas" width="512" height="512"></canvas>
+                </div>
+                <!-- Action Bar -->
+                <div class="action-bar glass-panel" id="action-bar">
+                    <div class="action-group">
+                        <button class="action-btn" id="btn-undo" title="Undo (Ctrl+Z)">Undo</button>
+                        <button class="action-btn" id="btn-redo" title="Redo (Ctrl+Y)">Redo</button>
+                        <button class="action-btn danger" id="btn-clear" title="Clear Canvas">Clear</button>
+                    </div>
+                    <div class="action-group">
+                        <button class="action-btn primary" id="btn-save" title="Save to Gallery">Save</button>
+                        <button class="action-btn accent" id="btn-download" title="Download PNG">Download</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Options Panel -->
+            <aside class="options-panel glass-panel" id="options-panel">
+                <!-- Color Section -->
+                <div class="option-section" id="color-section">
+                    <h3 class="option-title">Color</h3>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="color-picker" value="#FF6B6B" class="color-input">
+                        <span class="color-hex" id="color-hex">#FF6B6B</span>
+                    </div>
+                    <div class="color-swatches" id="color-swatches">
+                        <button class="swatch active" data-color="#FF6B6B" style="background:#FF6B6B" title="#FF6B6B"></button>
+                        <button class="swatch" data-color="#4ECDC4" style="background:#4ECDC4" title="#4ECDC4"></button>
+                        <button class="swatch" data-color="#FFE66D" style="background:#FFE66D" title="#FFE66D"></button>
+                        <button class="swatch" data-color="#A8E6CF" style="background:#A8E6CF" title="#A8E6CF"></button>
+                        <button class="swatch" data-color="#FFFFFF" style="background:#FFFFFF" title="#FFFFFF"></button>
+                        <button class="swatch" data-color="#000000" style="background:#000000; border:1px solid #444" title="#000000"></button>
+                    </div>
+                </div>
+
+                <!-- Brush Size Section -->
+                <div class="option-section" id="brush-section">
+                    <h3 class="option-title">Brush Size</h3>
+                    <div class="slider-row">
+                        <input type="range" id="brush-size" min="1" max="50" value="5" class="slider">
+                        <span class="slider-value" id="brush-size-value">5px</span>
+                    </div>
+                    <div class="brush-preview-wrap">
+                        <div class="brush-preview" id="brush-preview"></div>
+                    </div>
+                </div>
+
+                <!-- Opacity Section -->
+                <div class="option-section" id="opacity-section">
+                    <h3 class="option-title">Opacity</h3>
+                    <div class="slider-row">
+                        <input type="range" id="opacity-slider" min="10" max="100" value="100" class="slider">
+                        <span class="slider-value" id="opacity-value">100%</span>
+                    </div>
+                </div>
+
+                <!-- Text Options -->
+                <div class="option-section hidden" id="text-options">
+                    <h3 class="option-title">Text Options</h3>
+                    <input type="text" id="text-input" class="text-field" placeholder="Type text..." maxlength="100">
+                    <div class="slider-row">
+                        <label class="slider-label">Size</label>
+                        <input type="range" id="font-size" min="12" max="80" value="32" class="slider">
+                        <span class="slider-value" id="font-size-value">32px</span>
+                    </div>
+                    <div class="font-style-row">
+                        <button class="style-btn" id="btn-bold" title="Bold">B</button>
+                        <button class="style-btn" id="btn-italic" title="Italic"><em>I</em></button>
+                    </div>
+                </div>
+
+                <!-- Emoji Picker -->
+                <div class="option-section hidden" id="emoji-options">
+                    <h3 class="option-title">Emoji</h3>
+                    <div class="emoji-grid" id="emoji-grid"></div>
+                    <div class="slider-row">
+                        <label class="slider-label">Size</label>
+                        <input type="range" id="emoji-size" min="20" max="120" value="48" class="slider">
+                        <span class="slider-value" id="emoji-size-value">48px</span>
+                    </div>
+                </div>
+
+                <!-- Clipart Picker -->
+                <div class="option-section hidden" id="sticker-options">
+                    <h3 class="option-title">Clipart</h3>
+                    <div class="clipart-tabs" id="clipart-tabs">
+                        <button class="clipart-tab active" data-set="1">Set 1</button>
+                        <button class="clipart-tab" data-set="2">Set 2</button>
+                        <button class="clipart-tab" data-set="3">Set 3</button>
+                    </div>
+                    <div class="clipart-preview-area" id="clipart-preview-area">
+                        <img src="assets/stickers-1.png" alt="Clipart stickers" class="clipart-sheet active" id="clipart-sheet-1" data-set="1">
+                        <img src="assets/stickers-2.png" alt="Clipart stickers" class="clipart-sheet" id="clipart-sheet-2" data-set="2">
+                        <img src="assets/stickers-3.png" alt="Clipart stickers" class="clipart-sheet" id="clipart-sheet-3" data-set="3">
+                    </div>
+                    <p class="clipart-hint">Click to add sheet to canvas</p>
+                    <div class="slider-row">
+                        <label class="slider-label">Size</label>
+                        <input type="range" id="clipart-size" min="50" max="400" value="200" class="slider">
+                        <span class="slider-value" id="clipart-size-value">200px</span>
+                    </div>
+                </div>
+
+                <!-- Shape Options -->
+                <div class="option-section hidden" id="shape-options">
+                    <h3 class="option-title">Shape Style</h3>
+                    <div class="toggle-row">
+                        <button class="toggle-btn active" id="shape-fill" data-mode="fill">Fill</button>
+                        <button class="toggle-btn" id="shape-stroke" data-mode="stroke">Outline</button>
+                    </div>
+                    <div class="slider-row" id="stroke-width-row">
+                        <label class="slider-label">Stroke</label>
+                        <input type="range" id="stroke-width" min="1" max="20" value="3" class="slider">
+                        <span class="slider-value" id="stroke-width-value">3px</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- ========== GALLERY VIEW ========== -->
+    <section id="gallery-view" class="view">
+        <div class="gallery-container">
+            <div class="gallery-header">
+                <h2 class="gallery-title">Your Stickers</h2>
+                <p class="gallery-subtitle" id="gallery-subtitle">0 stickers saved</p>
+            </div>
+            <div class="gallery-grid" id="gallery-grid"></div>
+            <!-- Empty State -->
+            <div class="empty-state hidden" id="empty-state">
+                <div class="empty-icon">🎨</div>
+                <h3>No stickers yet!</h3>
+                <p>Head to the Editor and create your first masterpiece.</p>
+                <button class="action-btn primary" id="btn-go-editor">Start Creating</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SAVE MODAL ========== -->
+    <div class="modal-overlay hidden" id="save-modal">
+        <div class="modal glass-panel">
+            <h3 class="modal-title">Save Sticker</h3>
+            <div class="modal-preview">
+                <canvas id="preview-canvas" width="128" height="128"></canvas>
+            </div>
+            <input type="text" id="sticker-name" class="text-field" placeholder="Sticker name..." maxlength="50">
+            <div class="modal-actions">
+                <button class="modal-btn cancel" id="modal-cancel">Cancel</button>
+                <button class="modal-btn confirm" id="modal-confirm">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== TOAST NOTIFICATIONS ========== -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Hidden file input for image upload -->
+    <input type="file" id="image-upload" accept="image/*" style="display:none">
+
+    <script src="editor.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
